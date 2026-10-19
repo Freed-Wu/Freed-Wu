@@ -1,17 +1,6 @@
-#!/usr/bin/env lua
----expand ~ to `$HOME`
----@param dir string
----@return string
-local function expand(dir)
-    if dir:sub(1, 2) == '~/' then
-        return (os.getenv("HOME") or ".") .. dir:sub(2)
-    end
-    return dir
-end
-
-loadfile(expand("~/.config/luaprc.lua"))()
+#!/usr/bin/env -S nvim -l
 local fs = require "vim.fs"
-local version = require("version")
+local version = require "vim.version"
 
 ---get index
 ---@param array string[]
@@ -49,7 +38,7 @@ for name, repo in pairs(repository) do
         end
         if latest_v ~= "scm-1" then
             for v, _ in pairs(repo) do
-                if version(v) > version(latest_v) then
+                if version.gt(v, latest_v) then
                     latest_v = v
                 end
             end

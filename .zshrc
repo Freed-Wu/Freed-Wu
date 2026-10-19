@@ -241,7 +241,10 @@ if [[ $OS != Windows_NT ]]; then
 		for Freed-Wu/fzf-tab-source
 fi
 
-zinit id-as depth'1' wait lucid for petronny/pinyin-completion
+# https://github.com/termux/termux-packages/blob/0e96897baaf67e3ace77a8cb9092813354a02fd1/packages/zsh/build.sh#L63
+if [[ $OSTYPE != linux-android ]]; then
+	zinit id-as depth'1' wait lucid for petronny/pinyin-completion
+fi
 # 1}}} Complete #
 
 # Log {{{1 #
@@ -359,14 +362,15 @@ zinit id-as depth'1' wait lucid \
 zinit id-as depth'1' wait lucid \
 	if'(($+commands[nix-shell]))' \
 	for chisui/zsh-nix-shell
-# disable for android due to bug about build system
-zinit id-as depth'1' wait lucid \
-	if'pkg-config --libs rime &>/dev/null || (( $+commands[nix] ))' \
-	atload'bindkey "^[^I" rime-complete
-bindkey "^[^N" rime-next-schema
-bindkey "^[^P" rime-previous-schema
-bindkey "^^" rime-ime' \
+if [[ $OSTYPE != linux-android ]]; then
+	zinit id-as depth'1' wait lucid \
+		if'pkg-config --libs rime &>/dev/null || (( $+commands[nix] ))' \
+		atload'bindkey "^[^I" rime-complete
+	bindkey "^[^N" rime-next-schema
+	bindkey "^[^P" rime-previous-schema
+	bindkey "^^" rime-ime' \
 	for Freed-Wu/zsh-rime
+fi
 # 1}}} Function #
 
 # Compatible {{{1 #
