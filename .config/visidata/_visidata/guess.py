@@ -9,9 +9,6 @@ from visidata.graph import GraphSheet
 from visidata.shell import DirSheet
 from visidata.type_date import date
 
-N_ROWS_FOR_TYPE_GUESSING = 10
-DEFAULT_FLOAT_PRECISION = 2
-
 
 @GraphSheet.api
 def guess_y_axis(graph_sheet: GraphSheet) -> None:
@@ -30,7 +27,9 @@ def guess_y_axis(graph_sheet: GraphSheet) -> None:
         graph_sheet.extra_y_ticks = (-1, 1)
 
 
-def guess_column_types(sheet: BaseSheet) -> None:
+def guess_column_types(
+    sheet: BaseSheet, precision: int = 2, rows: int = 10
+) -> None:
     if isinstance(sheet, DirSheet):
         # These break for some reason.
         return
@@ -43,10 +42,7 @@ def guess_column_types(sheet: BaseSheet) -> None:
         if "datetime" not in column.name:
             type_candidates.remove(date)
         try:
-            values = tuple(
-                column.getValue(r)
-                for r in sheet.rows[:N_ROWS_FOR_TYPE_GUESSING]
-            )
+            values = tuple(column.getValue(r) for r in sheet.rows[:rows])
         except Exception:
             # I got an inexplicable `NameError` here while doing this on a
             # `DirSheet`, so let's not guess a column when that happens.
@@ -81,14 +77,14 @@ def guess_column_types(sheet: BaseSheet) -> None:
         if column.type is float:
             numbers = tuple(
                 column.getTypedValue(r)
-                for r in sheet.rows[:N_ROWS_FOR_TYPE_GUESSING]
+                for r in sheet.rows[:rows]
                 if column.getTypedValue(r) and column.getTypedValue(r) != ""
             )
             biggest_number = max(map(abs, numbers))
             if biggest_number > 0:
                 for i in range(2, 6):
                     if 10 ** (-(i - 1)) < biggest_number:
-                        if i != DEFAULT_FLOAT_PRECISION:
+                        if i != precision:
                             column.fmtstr = f"%.{i}f"
                         break
 
@@ -103,7 +99,7 @@ def guess_key_columns(sheet: BaseSheet) -> None:
 
 
 @BaseSheet.api
-def autotune(sheet: BaseSheet) -> None:
+def autotune(sheet: BaseSheet, precision: int = 2, rows: int = 10) -> None:
     if isinstance(sheet, GraphSheet):
         guess_y_axis(sheet)
         # Put selection box outside the plot:
@@ -112,7 +108,7 @@ def autotune(sheet: BaseSheet) -> None:
         visidata.features.expand_cols.expand_cols_deep(
             sheet, sheet.visibleCols, depth=0
         )
-        guess_column_types(sheet)
+        guess_column_types(sheet, precision, rows)
         guess_key_columns(sheet)
         for column in sheet.visibleCols:
             column: Column

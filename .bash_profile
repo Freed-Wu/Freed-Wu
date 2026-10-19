@@ -80,7 +80,11 @@ if [[ -z $PBS_O_WORKDIR ]]; then
 	elif [[ $OSTYPE == darwin* ]]; then
 		export BROWSER=open
 	elif [[ $OSTYPE == linux-android ]]; then
-		PATH="$PATH${PATH:+:}/system/bin:/system/xbin:/vendor/bin:/product/bin:/sbin:$HOME/.shortcuts:$HOME/bin"
+		ANDROID_API_LEVEL="$(clang --print-target-triple)"
+		export ANDROID_API_LEVEL="${ANDROID_API_LEVEL##*android}"
+		export GI_TYPELIB_PATH="$PREFIX/lib/girepository-1.0"
+		export XDG_DATA_DIRS="$PREFIX/share"
+		PATH="$PATH${PATH:+:}/system/bin:/system_ext/bin:/product/bin:/vendor/bin"
 		if [[ -n $DISPLAY ]] && has_cmd gio; then
 			export BROWSER='gio open'
 		else
