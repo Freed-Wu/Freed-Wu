@@ -125,3 +125,8 @@
 	user = Freed-Wu
 [protocol "file"]
 	allow = always
+[credential "https://gitlab.com"]
+	# empty value clears the inherited global credential.helper store
+	# so glab's short-lived OAuth token is never written to disk
+	helper = ""
+	helper = !glab auth git-credential

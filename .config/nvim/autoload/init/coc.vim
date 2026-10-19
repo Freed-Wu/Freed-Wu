@@ -69,8 +69,6 @@ function! init#coc#source() abort
         \ 'automake': 'make',
         \ 'gyp': 'python',
         \ 'expect': 'tcl',
-        \ 'xsct': 'tcl',
-        \ 'xdc': 'tcl',
         \ 'swig': 'c',
         \ 'lex': 'c',
         \ 'yacc': 'c',
