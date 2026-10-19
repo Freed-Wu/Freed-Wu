@@ -185,6 +185,7 @@
 /.config/mypy/*
 !/.config/mypy/config
 !/.config/alacritty/
+!/.config/ghostty/
 !/.config/kitty/
 /.config/kitty/*
 !/.config/kitty/*.conf

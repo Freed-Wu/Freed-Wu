@@ -52,15 +52,6 @@ patch:
     select: international
     when: always
   switches:
-    - name: keyboard
-      reset: 0
-      # https://github.com/osfans/trime/issues/1269
-      options:
-        - _keyboard_.default
-        - _keyboard_letter
-      states:
-        - "⌨️\uFE0E"
-        - "🔡\uFE0E"
     - name: ascii_mode
       reset: 0
       states:
@@ -69,8 +60,8 @@ patch:
     - name: full_shape
       reset: 0
       states:
-        - $$
-        - ＄
+        - █
+        - ██
     - name: simplification
       reset: 0
       states:

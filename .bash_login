@@ -28,9 +28,6 @@ fi
 # old ubuntu uses pudb3
 # sudo update-alternatives --install /usr/bin/pudb pudb /usr/bin/pudb3 50
 # sudo update-alternatives --install /usr/bin/pass pass /usr/bin/gopass 50
-if has_cmd bear make; then
-	alias make='bear -- make'
-fi
 if has_cmd eza; then
 	alias ls='eza --git --icons=auto -h'
 	alias tree='eza --git --icons=auto -hT'

@@ -18,5 +18,5 @@ ln -sf storage/shared/Documents -T ~/Documents
 mkdir -p /sdcard/Notifications
 ln -sf storage/shared/Notifications -T ~/Templates
 
-ln -sf /system/fonts -T $PREFIX/share/fonts/system
-ln -sf /sdcard/rime-data -T $PREFIX/share/rime-data
+ln -sf /system/fonts -T "$PREFIX/share/fonts/system"
+ln -sf /sdcard/rime-data -T "$PREFIX/share/rime-data"

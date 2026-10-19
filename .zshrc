@@ -27,10 +27,9 @@ zinit id-as'_brew' depth'1' \
 	for zdharma-continuum/null
 
 # tmux firstly avoid load ~/.zshrc twice
-# exec tmux will met bug in android
-# tmux on android and windows is slow because it cannot run in background
-# don't run tmux on them
-if [[ $KITTY_WINDOW_ID == 1 || $WEZTERM_PANE == 0 ]] || (($+ALACRITTY_WINDOW_ID)) &&
+# exec tmux will meet bug in android
+# don't run tmux on android and windows because it cannot run in background
+if [[ $KITTY_WINDOW_ID == 1 || $WEZTERM_PANE == 0 ]] || (($+ALACRITTY_WINDOW_ID)) || (($+GHOSTTY_SURFACE_ID)) &&
 	((! ($+TMUX || $+ZELLIJ || $+HERDR_ENV || $+SSH_TTY || $+HOMEBREW_DEBUG_INSTALL))); then
 	if (($+commands[tmux])); then
 		exec tmux new -As0
@@ -241,7 +240,10 @@ if [[ $OS != Windows_NT ]]; then
 		for Freed-Wu/fzf-tab-source
 fi
 
-zinit id-as depth'1' wait lucid for petronny/pinyin-completion
+# https://github.com/termux/termux-packages/blob/0e96897baaf67e3ace77a8cb9092813354a02fd1/packages/zsh/build.sh#L63
+if [[ $OSTYPE != linux-android ]]; then
+	zinit id-as depth'1' wait lucid for petronny/pinyin-completion
+fi
 # 1}}} Complete #
 
 # Log {{{1 #
@@ -359,14 +361,15 @@ zinit id-as depth'1' wait lucid \
 zinit id-as depth'1' wait lucid \
 	if'(($+commands[nix-shell]))' \
 	for chisui/zsh-nix-shell
-# disable for android due to bug about build system
-zinit id-as depth'1' wait lucid \
-	if'pkg-config --libs rime &>/dev/null || (( $+commands[nix] ))' \
-	atload'bindkey "^[^I" rime-complete
+if [[ $OSTYPE != linux-android ]]; then
+	zinit id-as depth'1' wait lucid \
+		if'pkg-config --libs rime &>/dev/null || (( $+commands[nix] ))' \
+		atload'bindkey "^[^I" rime-complete
 bindkey "^[^N" rime-next-schema
 bindkey "^[^P" rime-previous-schema
 bindkey "^^" rime-ime' \
-	for Freed-Wu/zsh-rime
+		for Freed-Wu/zsh-rime
+fi
 # 1}}} Function #
 
 # Compatible {{{1 #

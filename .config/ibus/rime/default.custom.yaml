@@ -60,19 +60,6 @@ patch:
     accept: Control+7
     toggle: kaomoji_suggestion
     when: always
-  # https://github.com/osfans/trime/issues/1268
-  key_binder/bindings/@before 14:
-    accept: Control+0
-    toggle: keyboard
-    when: always
-  key_binder/bindings/@before 15:
-    accept: Control+backslash
-    select: .next
-    when: always
-  key_binder/bindings/@before 16:
-    accept: Control+bracketright
-    toggle: simplification
-    when: always
   ascii_composer/switch_key/Shift_L: noop
   ascii_composer/switch_key/Caps_Lock: noop
   switcher/save_options/@before 0: ascii_mode

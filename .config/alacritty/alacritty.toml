@@ -90,5 +90,4 @@ save_to_clipboard = true
 
 [window]
 opacity = 0.75
-# https://github.com/wez/wezterm/issues/3766
-# startup_mode = "Fullscreen"
+startup_mode = "Fullscreen"

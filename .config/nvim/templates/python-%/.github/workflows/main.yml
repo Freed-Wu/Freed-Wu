@@ -63,13 +63,14 @@ jobs:
         with:
           name: artifact-${{matrix.runs-on}}
           path: |
-            ${{env.files}}
+            dist/*.whl
+            dist/*.tar.gz
       - uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/')
         with:
-          # body_path: build/CHANGELOG.md
           files: |
-            ${{env.files}}
+            dist/*.whl
+            dist/*.tar.gz
 
   deploy-aur:
     needs: build
