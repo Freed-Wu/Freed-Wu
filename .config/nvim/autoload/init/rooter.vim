@@ -1,5 +1,6 @@
 function! init#rooter#source() abort
-  let g:rooter_targets = ['!/tmp/*', '/', '*']
+  let l:tmp = $TMPDIR ==# '' ? '/tmp' : $TMPDIR
+  let g:rooter_targets = ['!' . l:tmp . '/*', '/', '*']
   " https://github.com/airblade/vim-rooter/issues/124
   let g:rooter_patterns = ['.git', '.svn', '.hg', '>.config', '>share',
         \ 'Cargo.toml', 'pyproject.toml', 'Project.toml', 'lux.toml',

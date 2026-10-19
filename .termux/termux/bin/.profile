@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # file: /data/.profile
 export PREFIX=/data/data/com.termux/files/usr
 export HOME=/data/data/com.termux/files/home

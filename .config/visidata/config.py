@@ -12,7 +12,6 @@ from visidata import IndexSheet, TableSheet, vd
 from visidata.canvas import Canvas
 from visidata.canvas_text import TextCanvas
 from visidata.main import options
-from visidata.settings import _get_config_file
 from visidata.shell import BaseSheet, Sheet
 
 
@@ -30,14 +29,14 @@ def _add_to_sys_path(path):
         sys.path.remove(path)
 
 
-with _add_to_sys_path(os.path.dirname(_get_config_file())):
+with _add_to_sys_path(os.path.dirname(os.path.dirname(__file__))):
     import _visidata  # type: ignore  # noqa: F401
 
 # https://github.com/saulpw/visidata/discussions/2902
 if which("xsel"):
     options.clipboard_copy_cmd = "xsel -ib"
     options.clipboard_paste_cmd = "xsel -ob"
-elif which("waycopy"):
+elif which("wl-copy"):
     options.clipboard_copy_cmd = "wl-copy"
     options.clipboard_paste_cmd = "wl-paste"
 options.color_default = "white"  # type: ignore

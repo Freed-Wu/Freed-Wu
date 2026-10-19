@@ -21,6 +21,10 @@ let $XDG_CONFIG_HOME = fnamemodify($XDG_CONFIG_NVIM, ':h')
 let $XDG_DATA_HOME = fnamemodify($XDG_DATA_NVIM, ':h')
 let $XDG_STATE_HOME = fnamemodify($XDG_STATE_NVIM, ':h')
 let $XDG_CACHE_HOME = fnamemodify($XDG_CACHE_NVIM, ':h')
+if $RUNNING_IN_GLIBC_RUNNER ==# 'true'
+  let $PATH = join(filter(split($PATH, ':', 1),
+        \ {_, val -> val !=# $GLIBC_PREFIX . '/bin'}), ':')
+endif
 if !has('nvim')
   " vint: next-line -ProhibitSetNoCompatible
   set nocompatible
@@ -67,7 +71,6 @@ set wrapscan
 set ignorecase
 set hlsearch
 set showmatch
-set foldmethod=syntax
 set showcmd
 set scrolloff=3
 set virtualedit=block
@@ -98,6 +101,9 @@ set background=dark
 set titlestring=%<%F\ %{nerdfont#find()}%=%P%l/%L%c
 set clipboard=unnamed
 set guicursor=n-v-c-sm:block-Cursor/lCursor,i-ci-ve:ver25-CursorIM/lCursorIM,r-cr-o:hor20-CursorIM/lCursorIM
+if &foldmethod ==# 'manual'
+  set foldmethod=syntax
+endif
 " call systemlist() will meet:
 " /usr/bin/zsh: can''t open input files: /s
 if &shell !~# 'cmd'
@@ -112,7 +118,10 @@ if exists('+makeencoding')
 endif
 set diffopt+=vertical,algorithm:patience
 set signcolumn=number
-set wildignorecase
+" https://github.com/neovim/neovim/issues/6787
+if !exists('$ANDROID_DATA')
+  set wildignorecase
+endif
 " &inccommand only exists on nvim
 if exists('&inccommand')
   set inccommand=nosplit
@@ -140,7 +149,9 @@ let g:python_highlight_all = 1
 let g:readline_has_bash = 1
 let g:yaml_schema = 'pyyaml'
 " nvim-treesitter-textobjects
-let g:no_plugin_maps = 1
+if has('nvim')
+  let g:no_plugin_maps = 1
+endif
 
 let g:netrw_banner = 0
 let g:netrw_liststyle= 3

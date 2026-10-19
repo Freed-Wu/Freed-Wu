@@ -1,4 +1,7 @@
+# shellcheck shell=bash
 # file: /data/.profile
+# for:
+# adb shell su - u0_aXXX
 export PREFIX=/data/data/com.termux/files/usr
 export HOME=/data/data/com.termux/files/home
 export TMPDIR="$PREFIX/tmp"
