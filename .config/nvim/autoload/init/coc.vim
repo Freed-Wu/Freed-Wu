@@ -15,9 +15,7 @@ function! init#coc#source() abort
         \ 'coc-dictionary', 'coc-tag', 'coc-word', 'coc-emoji',
         \ 'coc-emoji-shortcodes', 'coc-snippets',
         \
-        \ 'coc-diagnostic',
-        \
-        \ 'coc-spell-checker', 'write-good-linter', 'coc-markdownlint',
+        \ 'coc-diagnostic', 'coc-spell-checker', 'write-good-linter',
         \ 'coc-pydocstring',
         \
         \ 'coc-webview',
@@ -26,7 +24,7 @@ function! init#coc#source() abort
         \ 'coc-json', 'coc-yaml', 'coc-toml', 'vscode-jq', 'coc-awk',
         \ 'coc-xml', 'coc-svg', 'coc-html', 'coc-css', 'coc-rust-analyzer',
         \ 'coc-docker', 'coc-sql', 'coc-db', 'coc-meson',
-        \ 'coc-sh', 'coc-vimlsp', 'coc-perl', 'coc-biome',
+        \ 'coc-sh', 'coc-vimlsp', 'coc-perl', 'coc-oxc',
         \ '@yaegassy/coc-ruff', '@yaegassy/coc-ty', 'coc-luals', 'coc-solargraph',
         \ 'coc-clangd', 'hyuga-vscode-client', 'coc-alex'
         \ ]
@@ -69,8 +67,6 @@ function! init#coc#source() abort
         \ 'automake': 'make',
         \ 'gyp': 'python',
         \ 'expect': 'tcl',
-        \ 'xsct': 'tcl',
-        \ 'xdc': 'tcl',
         \ 'swig': 'c',
         \ 'lex': 'c',
         \ 'yacc': 'c',

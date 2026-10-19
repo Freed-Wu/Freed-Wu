@@ -37,10 +37,3 @@ in
   ];
 }
 ```
-
-## Android
-
-```sh
-adb push ~/.config/ibus/rime /sdcard
-adb push /usr/share/rime-data /sdcard
-```

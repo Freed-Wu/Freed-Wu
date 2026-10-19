@@ -13,7 +13,7 @@ let
   nur =
     import
       (fetchTarball {
-        url = "https://github.com/nix-community/NUR/archive/50f6a4cb9e9eb66efe33ad966f07e4f0f12cf135.tar.gz";
+        url = "https://github.com/nix-community/NUR/archive/a7b1c043f5983aef87fa7c847b4caf017df6fa51.tar.gz";
       })
       {
         inherit pkgs;
@@ -33,7 +33,7 @@ in
     "root"
     "@wheel"
   ];
-  nix.settings.substituters = [ "https://mirrors.ustc.edu.cn/nix-channels/store" ];
+  nix.settings.substituters = [ "https://mirrors.cernet.edu.cn/nix-channels/store" ];
   nix.settings.use-xdg-base-directories = true;
 
   boot.loader.systemd-boot.enable = true;
@@ -62,9 +62,15 @@ in
           .packages.${builtins.currentSystem}.default;
         fcitx5-rime = (pkgs.fcitx5-rime.override { rimeDataPkgs = rimeDataPkgs; });
         ibus-engines.rime = (pkgs.ibus-engines.rime.override { rimeDataPkgs = rimeDataPkgs; });
+        # https://github.com/NixOS/nixpkgs/issues/607528
+        qq = pkgs.qq.overrideAttrs (old: {
+          buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.nettle_3 ];
+        });
       };
   };
-  hardware.enableAllFirmware = true;
+  # error: cannot download 2ea9591b-f751-442c-80ce-8f4692cdc67b_6b555a3a288153cf04aec6e03cba360afe2fce34.cab from any mirror
+  # hardware.enableAllFirmware = true;
+  hardware.firmware = with pkgs; [ linux-firmware ];
   hardware.bluetooth.enable = true;
   hardware.sensor.iio.enable = true;
   hardware.bluetooth.powerOnBoot = true;
@@ -120,6 +126,7 @@ in
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
   system.stateVersion = "22.11"; # Did you read the comment?
+  documentation.doc.enable = false;
   environment.variables = {
     GI_TYPELIB_PATH =
       let
@@ -253,11 +260,6 @@ in
       # windows10-icons
       # TODO: https://github.com/NixOS/nixpkgs/pull/484334
       nur.repos.Freed-Wu.windows10-themes
-      nur.repos.Freed-Wu.stardict-ecdict
-      nur.repos.Freed-Wu.stardict-langdao-ce-gb
-      nur.repos.Freed-Wu.stardict-langdao-ec-gb
-      nur.repos.Freed-Wu.stardict-jmdict-ja-en
-      nur.repos.Freed-Wu.stardict-jmdict-en-ja
       # python {{{ #
       (python3.withPackages (
         p: with p; [
@@ -265,11 +267,12 @@ in
           keyring-pass
           # misc
           nur.repos.Freed-Wu.pyrime
-          nur.repos.Freed-Wu.translate-shell
           nur.repos.Freed-Wu.mutt-language-server
           nur.repos.Freed-Wu.tmux-language-server
           nur.repos.Freed-Wu.zathura-language-server
-          nur.repos.Freed-Wu.termux-language-server
+          # datamodel-code-generator broken
+          # nur.repos.Freed-Wu.termux-language-server
+          nur.repos.Freed-Wu.autotools-language-server
           nur.repos.Freed-Wu.requirements-language-server
         ]
       ))
@@ -283,8 +286,9 @@ in
       grc
       pre-commit
       doq
-      bitbake-language-server
-      # autotools-language-server
+      # oelint-parser: timingsafe_memcmp
+      # - deprecated~=1.2 not satisfied by version 3.0.1
+      # bitbake-language-server
       # }}} python #
       # perl {{{ #
       (perl.withPackages (
@@ -311,7 +315,6 @@ in
       nur.repos.Freed-Wu.jq-emojify
       # }}} jq #
       # shell {{{ #
-      wgetpaste
       hr
       has
       lesspipe
@@ -326,6 +329,7 @@ in
       # nodejs {{{ #
       nodejs
       gitmoji-cli
+      qwen-code
       # }}} nodejs #
       # lua {{{ #
       lua-language-server
@@ -343,6 +347,8 @@ in
       )
       # }}} lua #
       # rust {{{ #
+      codex
+      github-copilot-cli
       # package manager
       uv
       bun
@@ -355,6 +361,8 @@ in
       # wezterm on wayland will rapid flash
       alacritty
       # tool
+      # ente-cli
+      lux-cli
       eza
       ripgrep
       ripgrep-all
@@ -374,7 +382,8 @@ in
       # LSP
       ty
       ruff
-      biome
+      oxlint
+      oxfmt
       tombi
       neocmakelsp
       asm-lsp
@@ -428,6 +437,7 @@ in
       psmisc
       progress
       # }}} info #
+      entr
       tmux
       lsof
       poppler-utils
@@ -443,10 +453,9 @@ in
       dos2unix
       android-tools
       scrcpy
-      linux-firmware
       p7zip
-      # replace unrar
-      unar
+      # https://github.com/NixOS/nixpkgs/pull/607236
+      # unar
       w3m
       elinks
       # calculator
@@ -479,11 +488,10 @@ in
       chafa
       patchelf
       qq
+      feishu
       wechat
       wemeet
       qqmusic
-      # TODO: https://github.com/NixOS/nixpkgs/pull/243429
-      # nur.repos.Freed-Wu.netease-cloud-music
       # }}} c++ #
     ]
     # don't use libreoffice-fresh to avoid building

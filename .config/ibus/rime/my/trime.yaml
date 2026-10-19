@@ -1,5 +1,5 @@
 ---
-__include: my/chasis-type:/
+__include: my/device:/
 style/horizontal: false
 style/layout/position: right_up
 # 0-9
