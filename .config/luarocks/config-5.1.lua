@@ -8,10 +8,15 @@ local os_getenv = os_getenv or
 local home = home or os_getenv("HOME") or '.'
 ---@diagnostic disable: lowercase-global
 rocks_trees = {
-    { name = "user",   root = home .. "/.local" },
-    { name = "system", root = "/usr" }
+    { name = "user", root = home .. "/.local" },
+    {
+        name = "system",
+        root = os_getenv("PREFIX") or
+            os_getenv("MINGW_PREFIX") or os_getenv("NIX_PATH") and
+            "/run/current-system/sw" or "/usr"
+    }
 }
--- https://github.com/luarocks/luarocks/issues/1817
+-- https://github.com/luarocks/luarocks/pull/1945
 local_by_default = true
 rocks_servers = {
     "https://lux.lumen-labs.org/lux-treesitter-binaries/",
@@ -30,4 +35,8 @@ variables = {
     BUNZIP2 = "7z -y x",
     UNZIP = "7z -y x",
     ZIP = "7z -tzip -y a",
+    -- termux miss CXX
+    CXX = "g++",
+    -- gcc is clang on termux
+    LD = "g++",
 }

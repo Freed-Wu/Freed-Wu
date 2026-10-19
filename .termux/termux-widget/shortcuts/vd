@@ -1,2 +1,3 @@
-#!/data/data/com.termux/files/usr/bin/env sh
+#!/data/data/com.termux/files/usr/bin/env bash
+. ~/.bash_profile
 exec vd "$@"

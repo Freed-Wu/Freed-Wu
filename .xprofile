@@ -48,5 +48,7 @@ export GRPC_VERBOSITY=ERROR
 export MAMBA_ROOT_PREFIX="$HOME/.local"
 # pixi
 export PIXI_HOME="$HOME/.local"
+# bun
+export BUN_INSTALL="$HOME/.local"
 # go
 export GOPATH="$HOME/.local"

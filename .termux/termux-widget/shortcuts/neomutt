@@ -1,2 +1,3 @@
-#!/data/data/com.termux/files/usr/bin/env sh
-EMAIL="$(git config user.email)" DEBFULLNAME="$(git config user.name)" exec neomutt "$@"
+#!/data/data/com.termux/files/usr/bin/env bash
+. ~/.bash_profile
+exec neomutt "$@"
