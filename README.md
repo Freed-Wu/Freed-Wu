@@ -33,20 +33,21 @@
 
 Hello, everyone!
 
-I am a [:cn:](https://en.wikipedia.org/wiki/China) student :mortar_board:.
-My constellation is :leo: and I have driving license :page_with_curl: to drive :car:.
+I am a [:cn:](https://en.wikipedia.org/wiki/China) student :mortar_board:. My
+constellation is :leo: and I have driving license :page_with_curl: to drive
+:car:.
 
-I :heart:
-[![open source](https://img.shields.io/badge/open%20source-gray?logo=open-source-initiative)](https://github.com/Freed-Wu)
-and
-hacker culture :sunglasses:. My English name comes from
-["free software"](https://www.gnu.org), which named by myself after reading
-[_The Cathedral and the Bazaar_](https://en.wikipedia.org/wiki/The_Cathedral_and_the_Bazaar),
-[_Hackers & Painters_](https://en.wikipedia.org/wiki/Hackers_%26_Painters),
-[_The Mythical Man-Month_](https://en.wikipedia.org/wiki/The_Mythical_Man-Month),
-[_Just for Fun_](https://github.com/limkokholefork/just-for-fun-linus-torvalds)
-and
-[_Free as in Freedom_](https://zh.wikisource.org/wiki/%E8%8B%A5%E4%B8%BA%E8%87%AA%E7%94%B1%E6%95%85%EF%BC%9A%E8%87%AA%E7%94%B1%E8%BD%AF%E4%BB%B6%E4%B9%8B%E7%88%B6%E7%90%86%E6%9F%A5%E5%BE%B7%C2%B7%E6%96%AF%E6%89%98%E6%9B%BC%E4%BC%A0).
+I :heart: [![open
+source](https://img.shields.io/badge/open%20source-gray?logo=open-source-initiative)](https://github.com/Freed-Wu)
+and hacker culture :sunglasses:. My English name comes from ["free
+software"](https://www.gnu.org), which named by myself after reading [*The
+Cathedral and the
+Bazaar*](https://en.wikipedia.org/wiki/The_Cathedral_and_the_Bazaar), [*Hackers
+& Painters*](https://en.wikipedia.org/wiki/Hackers_%26_Painters), [*The Mythical
+Man-Month*](https://en.wikipedia.org/wiki/The_Mythical_Man-Month), [*Just for
+Fun*](https://github.com/limkokholefork/just-for-fun-linus-torvalds) and [*Free
+as in
+Freedom*](https://zh.wikisource.org/wiki/%E8%8B%A5%E4%B8%BA%E8%87%AA%E7%94%B1%E6%95%85%EF%BC%9A%E8%87%AA%E7%94%B1%E8%BD%AF%E4%BB%B6%E4%B9%8B%E7%88%B6%E7%90%86%E6%9F%A5%E5%BE%B7%C2%B7%E6%96%AF%E6%89%98%E6%9B%BC%E4%BC%A0).
 
 ## Daily Life
 
@@ -54,9 +55,8 @@ and
 
 I have a rooted
 [![Android](https://img.shields.io/badge/Android-10-00E886?logo=Android)](https://forum.xda-developers.com/m/freed-wu.11344913)
-\:iphone:.
-Sometimes I do some lightweight development :wrench: on it when I am on a :bus:
-like this:
+\:iphone:. Sometimes I do some lightweight development :wrench: on it when I am
+on a :bus: like this:
 
 <details>
 <summary>
@@ -101,19 +101,17 @@ Screenshot
 When I return to my :house:, I use my
 [![NixOS](https://img.shields.io/badge/NixOS-unstable-blue?logo=NixOS)](https://nixos.org)
 laptop :computer: to connect my
-![OpenWrt](https://img.shields.io/badge/OpenWrt-gray?logo=OpenWrt)
-router and use
+![OpenWrt](https://img.shields.io/badge/OpenWrt-gray?logo=OpenWrt) router and
+use
 [![firefox](https://img.shields.io/badge/firefox-gray?logo=firefox-browser)](https://github.com/mozilla)
 to surf the network. I watch
 [animations](https://space.bilibili.com/49330423/bangumi), read comics (like
 [this](https://ac.qq.com/Comic/ComicInfo/id/648472),
 [this](https://ac.qq.com/Comic/comicInfo/id/540487),
-[this](https://www.kuaikanmanhua.com/web/topic/1135)
-and
+[this](https://www.kuaikanmanhua.com/web/topic/1135) and
 [this](https://ac.qq.com/Comic/comicInfo/id/624570)) and novels (like
 [this](https://en.wikipedia.org/wiki/Keigo_Higashino),
-[this](https://zh.wikipedia.org/zh-cn/%E5%AD%99%E6%B2%81%E6%96%87)
-and
+[this](https://zh.wikipedia.org/zh-cn/%E5%AD%99%E6%B2%81%E6%96%87) and
 [this](https://en.wikipedia.org/wiki/Liu_Cixin)).
 
 ## Hobbies
@@ -133,11 +131,15 @@ my recent status
 
 </details>
 
-- I always write documents [![readthedocs](https://shields.io/readthedocs/computer-graphics-demo)](https://computer-graphics-demo.readthedocs.io).
-- I care about licenses [![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FFreed-Wu%2FFreed-Wu.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2FFreed-Wu%2FFreed-Wu).
-- I make sure unit test coverage rate [![codecov](https://codecov.io/gh/Freed-Wu/hhighlighter-rg/branch/main/graph/badge.svg)](https://codecov.io/gh/Freed-Wu/hhighlighter-rg).
+- I always write documents
+  [![readthedocs](https://shields.io/readthedocs/computer-graphics-demo)](https://computer-graphics-demo.readthedocs.io).
+- I care about licenses [![FOSSA
+  Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FFreed-Wu%2FFreed-Wu.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2FFreed-Wu%2FFreed-Wu).
+- I make sure unit test coverage rate
+  [![codecov](https://codecov.io/gh/Freed-Wu/hhighlighter-rg/branch/main/graph/badge.svg)](https://codecov.io/gh/Freed-Wu/hhighlighter-rg).
 - I use CI/CD:
-  - [![pre-commit.ci status](https://results.pre-commit.ci/badge/github/Freed-Wu/Freed-Wu/main.svg)](https://results.pre-commit.ci/latest/github/Freed-Wu/Freed-Wu/main)
+  - [![pre-commit.ci
+    status](https://results.pre-commit.ci/badge/github/Freed-Wu/Freed-Wu/main.svg)](https://results.pre-commit.ci/latest/github/Freed-Wu/Freed-Wu/main)
   - [![github/workflow](https://github.com/Freed-Wu/Freed-Wu/actions/workflows/main.yml/badge.svg)](https://github.com/Freed-Wu/Freed-Wu/actions)
 
 ### Dotfiles
@@ -165,8 +167,8 @@ This repository contains my [dotfiles](https://dotfiles.github.io):
 - [a list](.gitignore) to display all my used programs.
 - [OS configurations](.local/share/gentoo/etc).
 - [keymap configurations](.config/sharpkeys).
-- [all scripts](script) to
-  [personalize my github codespace](https://docs.github.com/en/codespaces/customizing-your-codespace/personalizing-github-codespaces-for-your-account#dotfiles).
+- [all scripts](script) to [personalize my github
+  codespace](https://docs.github.com/en/codespaces/customizing-your-codespace/personalizing-github-codespaces-for-your-account#dotfiles).
 
 ### Homework
 
@@ -177,7 +179,8 @@ If you are my junior :boy:, you can find all my homework as a reference :eye:.
   - undergraduate
     - [major](https://github.com/Freed-Wu?tab=repositories&q=homework+njust+electronics)
     - [minor](https://github.com/Freed-Wu?tab=repositories&q=homework+njust+accountancy)
-- [competition code :memo:](https://github.com/Freed-Wu?tab=repositories&q=competition)
+- [competition code
+  :memo:](https://github.com/Freed-Wu?tab=repositories&q=competition)
 
 ## Contact Me
 

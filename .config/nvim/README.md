@@ -1,7 +1,7 @@
 # nvim
 
-- According to google style guide, use 2 spaces to indent and maximum
-  characters of a line is 78.
+- According to google style guide, use 2 spaces to indent and maximum characters
+  of a line is 78.
 - Use `syntax` as default `foldmethod`.
 - Use `XDG_BASE_DIR` to store configuration, data and cache of plugins.
 - `ftplugin/*.vim` use `<buffer>` for `map` and `autocmd`, and use `setlocal`
@@ -10,8 +10,8 @@
   `ftplugin/foo.vim`
 - If plugin `foo-bar.vim` is a plugin of another plugin `foo.vim`, replace
   `autoload/init/foo_bar.vim` with `autoload/init/foo/bar.vim`.
-- Use vim standard key name, e.g. Replace `<c-w>` with `<C-W>`, Replace
-  `<plug>` with `<Plug>`.
+- Use vim standard key name, e.g. Replace `<c-w>` with `<C-W>`, Replace `<plug>`
+  with `<Plug>`.
 - Add necessary comments.
 - If a file don't use default option (e.g. `foldmethod`, `path`), write
   `modeline`.
@@ -29,13 +29,13 @@
 ```
 
 `init#smartinput#source()` and `init#smartinput#post_source()` store
-configurations like global variables, `map`s, `augroup` etc.
-`smartinput` is normalized name of `vim-smartinput`. See
-`:h dein-options-normalized_name`. Because vim script don't allow function name
-to contain `-`, replace `-` with `_`.
+configurations like global variables, `map`s, `augroup` etc. `smartinput` is
+normalized name of `vim-smartinput`. See `:h dein-options-normalized_name`.
+Because vim script don't allow function name to contain `-`, replace `-` with
+`_`.
 
-If one plugin cannot work, we can find rapidly which plugin is conflict with
-it by deleting `dein#add()`.
+If one plugin cannot work, we can find rapidly which plugin is conflict with it
+by deleting `dein#add()`.
 
 `rg '" https://github\.com/[^/]+/[^/]+/issues/\d+'` to see all found bugs of
 plugins.
